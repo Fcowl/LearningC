@@ -118,3 +118,7 @@ void encode(long long num) {
 
     putchar('\n');
 }
+shortasd
+fsa
+floatasdf
+alignas(falses)
