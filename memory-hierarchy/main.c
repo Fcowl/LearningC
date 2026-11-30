@@ -1,43 +1,31 @@
 #include <stdio.h>
 #include <string.h>
 
-#define L3 12*1024*1024 // kb
-#define L2 7*1024*1024 // kb
-#define L1 320*1024 // kb
+#define L1D_KB    48u                  /* L1 Data: 48 КБ, sysfs index0/size */
+#define L1D_BYTES (L1D_KB * 1024u)
+#define DATA_BYTES (256u * 1024u)
 
 char memory[65536] = {};
-char data[256 * 1024] = {};
+char data[DATA_BYTES] = {};
 char CPU[50];
 
-int convert_to_int(char);
-int convert_to_char(int);
 void clear();
 int get_value();
 void print_int(int);
-int num_sum(int);
-int encode(int);
+long long num_sum(long long);
+void encode(int);
 
 int main(void) {
+    //setbuf(stdin, NULL); //  не работает
 
     printf("incert cpu name: ");
-    if (scanf("%s",CPU) != 1) return -1;
+    if (scanf("%49s", CPU) != 1) return -1;
+    //printf("cpu len %zu\n",strlen(CPU));
     clear();
 
-
-    //setbuf(stdin, NULL); //  не работает
-    //int num = get_value();
-    //int sum = num_sum(num);
-    //print_int(sum);
-
-    //print_int(num_sum(get_value()));
-    printf("\n");
-}
-
-int convert_to_int(char ch) {
-    return ch-48;
-}
-int convert_to_char(int ch) {
-    return ch+48;
+    int num = get_value();
+    int sum = num_sum(num);
+    encode(sum);
 }
 
 int get_value() {
@@ -53,7 +41,7 @@ int get_value() {
 
     while (ch != EOF && ch != '\n') {
         if (ch >= '0' && ch <= '9') {
-            value = value * 10 + convert_to_int(ch);
+            value = value * 10 + ch - '0';
         }
         ch = getchar();
     }
@@ -81,27 +69,35 @@ void print_int(int num) {
     putchar((num % 10) + '0');
 }
 
-int num_sum(int number) {
+long long num_sum(long long number) {
     int sum = 0;
     for (int i = 0; i <= number; i++) {
         sum += i;
         memory[i % 65536] = i % 256;
-        data[i % (256*1024)] = (sum + i) % 256;
+        data[i % DATA_BYTES] = (sum + i) % 256;
     }
     return sum;
 }
 
-int int_to_arr(int n) {
-    char arr[20];
-
-    for (int i = 0; i < 20; i++) {
-        
+void encode(int num) {
+    if (num < 0) {
+        putchar('-');
+        num = -num;
     }
-}
 
+    char digits[20];
+    int len = 0;
+    do {
+        digits[len++] = num % 10;
+        num /= 10;
+    } while (num > 0);
 
-int encode(int num) {
-    for (int i = 0; i <= strlen(CPU);i++) {
-        putchar((int)CPU[i]);
+    int cpu_len = strlen(CPU);
+    for (int k = 0; k < len; ++k) {
+        int digit = digits[len - 1 - k];
+        int shift = CPU[k % cpu_len]; // i, 7, -, 0, K, i, ..
+        putchar((digit + shift) % 10 + '0');
     }
+
+    putchar('\n');
 }
