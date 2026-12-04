@@ -1,5 +1,4 @@
 #include "stringfunc.h"
-
 #include <stdio.h>
 
 
@@ -7,8 +6,8 @@
      * @brief counts length of text,
      * @param text text to count
      * @return length
-    */
-static int len_text(const char *text) {
+*/
+int len_text(const char *text) {
     for (int i = 0 ;; i++) {
         if (text[i] == '\0') return i;
     }
@@ -45,7 +44,7 @@ void count_letters(const char *text) {
  * @param ch char to check
  * @return true if number - false if not
  */
-static int is_num(char ch) {
+int is_num(char ch) {
     if (ch >= '0' && ch <= '9') return 1;
     return 0;
 }
@@ -55,7 +54,7 @@ static int is_num(char ch) {
  * @param ch char to convert
  * @return converted char
  */
-static int to_int(char ch) {
+int to_int(char ch) {
     return ch-'0';
 }
 
@@ -76,18 +75,24 @@ int sum_numbers(const char *text) {
 }
 
 /**
- * @brief function for task 1
+ * @brief function for task 3
  * @param text text in which to count
  * @return amount of words that qualify the condition
  */
 int count_basic(const char *text) {
     int word_num = 0;
-    char last_letter = 0;
+    char const_last_letter = 0;
     int counter = 0;
     for (int i = 0 ; i < len_text(text)-1 ;i++) {
-        if (text[i] == ' ') {
-            if (++word_num == 1) last_letter = text[i-1];
-            if (last_letter==text[i+1]) counter++;
+        if (text[i] == ' ' || text[i] == '\n') {
+            word_num++;
+            if (word_num == 1) {
+                const_last_letter = text[i-1];
+                //printf("%c",const_last_letter);
+            }
+            if (const_last_letter == text[i+1]) {
+                counter++;
+            }
         }
     }
     return counter;
@@ -98,7 +103,7 @@ int count_basic(const char *text) {
  * @param text text to translate
  */
 void print_traslit(const char *text) {
-    const char *table[33][2] = {
+    const char *table[66][2] = {
         {"Á", "a"},  {"Â", "b"},  {"×", "v"},  {"Ç", "g"},
         {"Ä", "d"},  {"Å", "e"},  {"£", "yo"}, {"Ö", "zh"},
         {"Ú", "z"},  {"É", "i"},  {"Ê", "y"},  {"Ë", "k"},
@@ -107,28 +112,33 @@ void print_traslit(const char *text) {
         {"Õ", "u"},  {"Æ", "f"},  {"È", "kh"}, {"Ã", "ts"},
         {"Þ", "ch"}, {"Û", "sh"}, {"Ý", "shch"},{"ß", ""},
         {"Ù", "y"},  {"Ø", ""},   {"Ü", "e"},  {"À", "yu"},
-        {"Ñ", "ya"}
+        {"Ñ", "ya"},
+
+        {"á", "A"},  {"â", "B"},  {"÷", "V"},  {"ç", "G"},
+        {"ä", "D"},  {"å", "E"},  {"³", "Yo"}, {"ö", "Zh"},
+        {"ú", "Z"},  {"é", "I"},  {"ê", "Y"},  {"ë", "K"},
+        {"ì", "L"},  {"í", "M"},  {"î", "N"},  {"ï", "O"},
+        {"ð", "P"},  {"ò", "R"},  {"ó", "S"},  {"ô", "T"},
+        {"õ", "U"},  {"æ", "F"},  {"è", "Kh"}, {"ã", "Ts"},
+        {"þ", "Ch"}, {"û", "Sh"}, {"ý", "Shch"},{"ÿ", ""},
+        {"ù", "Y"},  {"ø", ""},   {"ü", "E"},  {"à", "Yu"},
+        {"ñ", "Ya"}
     };
 
-    int text_len = len_text(text);
-
-    for (int i = 0; i < text_len; ) {
+    for (int i = 0; text[i] != '\0'; i++) {
         const char *lat = 0;   // 0 = not found
 
-        for (int t_index = 0; t_index < 33; t_index++) {
-            if (text[i] == table[t_index][0][0] &&
-                text[i + 1] == table[t_index][0][1]) {
+        for (int t_index = 0; t_index < 66; t_index++) {
+            if (text[i] == table[t_index][0][0]) {
                 lat = table[t_index][1];
                 break;
-                }
+            }
         }
 
         if (lat != 0) {
             printf("%s", lat);
-            i += 2;            // russian letter - 2 bytes
         } else {
-            putchar(text[i]);
-            i += 1;            // other - 1 byte
+            putchar((unsigned char)text[i]);
         }
     }
     putchar('\n');

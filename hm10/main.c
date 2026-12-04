@@ -9,14 +9,14 @@
 #define UNKNOWN_ARGV 3
 #define UNKNOWN_PATH 4
 
-static int read_stdin(char *buf, int max);
+int read_stdin(char *buf, int max);
 
 int main(int argc, char *argv[]) {
     // 6 1 10
     //printf("\n\n\n\n");
     if (argc != 2) {
         printf("usage: ./main <option> < input > output\n");
-        printf("options: 1, 3, 4, 5\n");
+        printf("options: 1, 2, 3, 4, 5\n");
         return ARGV_ERR;
     }
 
@@ -54,7 +54,7 @@ int main(int argc, char *argv[]) {
  * @param max max size of buffer
  * @return count of successfully red numbers
  */
-static int read_stdin(char *buf, int max) {
+ int read_stdin(char *buf, int max) {
     int i = 0;
     int ch;
     while (i < max - 1 && (ch = getchar()) != EOF) {
