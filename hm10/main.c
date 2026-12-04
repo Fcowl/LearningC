@@ -23,6 +23,7 @@ int main(int argc, char *argv[]) {
     char text[TEXT_MAX];
     read_stdin(text,TEXT_MAX);
 
+
     if (argv[1][0] == '1' && argv[1][1] == '\0') {
         // (1) count number of occurrences for each char in
         count_letters(text);
@@ -56,7 +57,6 @@ int main(int argc, char *argv[]) {
 static int read_stdin(char *buf, int max) {
     int i = 0;
     int ch;
-
     while (i < max - 1 && (ch = getchar()) != EOF) {
         buf[i] = (char)ch;
         i++;

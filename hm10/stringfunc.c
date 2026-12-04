@@ -31,17 +31,11 @@ void count_letters(const char *text) {
         if (counts[i] == 0) continue;
 
         if (i == ' ') {
-            printf("space\t%u\n", counts[i]);
+            printf("space: %d\n", counts[i]);
         } else if (i == '\n') {
-            printf("\\n\t%u\n", counts[i]);
-        } else if (i == '\t') {
-            printf("\\t\t%u\n", counts[i]);
-        } else if (i == '\r') {
-            printf("\\r\t%u\n", counts[i]);
+            printf("\\n: %d\n", counts[i]);
         } else if (i >= 32 && i != 127) {
-            printf("%c\t%u\n", i, counts[i]);
-        } else {
-            printf("\\x%02X\t%u\n", i, counts[i]);
+            printf("%c: %d\n", i, counts[i]);
         }
     }
 }
