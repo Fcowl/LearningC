@@ -3,39 +3,77 @@
 #include <stdio.h>
 
 
-static int len_text(char *text) {
+/**
+     * @brief counts length of text,
+     * @param text text to count
+     * @return length
+    */
+static int len_text(const char *text) {
     for (int i = 0 ;; i++) {
         if (text[i] == '\0') return i;
     }
 }
 
-void count_letters(char *text) {
-    unsigned char used_chars[256] = {0};
+/**
+ * @brief counts and prints letters for task 1
+ * @param text text to count
+ * @return void
+ */
+void count_letters(const char *text) {
+    unsigned counts[256] = {0};
     int text_len = len_text(text);
-    for (int i = 0; i <= text_len; i++) {
-        used_chars[(unsigned char)text[i]] +=1;
+
+    for (int i = 0; i < text_len; i++) {
+        counts[(unsigned char)text[i]]++;
     }
 
-    for (int i = 1; i < 256; i++) {
-        if (used_chars[i] != 0) {
-            printf("%c:%d\n",i,used_chars[i]);
+    for (int i = 0; i < 256; i++) {
+        if (counts[i] == 0) continue;
+
+        if (i == ' ') {
+            printf("space\t%u\n", counts[i]);
+        } else if (i == '\n') {
+            printf("\\n\t%u\n", counts[i]);
+        } else if (i == '\t') {
+            printf("\\t\t%u\n", counts[i]);
+        } else if (i == '\r') {
+            printf("\\r\t%u\n", counts[i]);
+        } else if (i >= 32 && i != 127) {
+            printf("%c\t%u\n", i, counts[i]);
+        } else {
+            printf("\\x%02X\t%u\n", i, counts[i]);
         }
     }
 }
 
+/**
+ * @brief checks if char is number
+ * @param ch char to check
+ * @return true if number - false if not
+ */
 static int is_num(char ch) {
     if (ch >= '0' && ch <= '9') return 1;
     return 0;
 }
 
+/**
+ * @brief converts char num to int num
+ * @param ch char to convert
+ * @return converted char
+ */
 static int to_int(char ch) {
     return ch-'0';
 }
 
-int sum_numbers(char *text) {
+/**
+ * @brief counts sum of numbers in text
+ * @param text text in which to find
+ * @return int sum of numbers in text
+ */
+int sum_numbers(const char *text) {
     int text_len = len_text(text);
     int sum = 0;
-    for (int i = 0; i <=text_len; i++ ) {
+    for (int i = 0; i < text_len; i++ ) {
         if (is_num(text[i])) {
             sum+=to_int(text[i]);
         }
@@ -43,9 +81,12 @@ int sum_numbers(char *text) {
     return sum;
 }
 
-int count_basic(char *text) {
-    // Базовое слово ? максимальная последовательность символов, состоящая только из букв и цифр
-    // Подсчитать, сколько базовых слов начинается с последней буквы первого слова.
+/**
+ * @brief function for task 1
+ * @param text text in which to count
+ * @return amount of words that qualify the condition
+ */
+int count_basic(const char *text) {
     int word_num = 0;
     char last_letter = 0;
     int counter = 0;
@@ -58,23 +99,27 @@ int count_basic(char *text) {
     return counter;
 }
 
-void print_traslit(char *text) {
+/**
+ * @brief translates text to traslit and prints it
+ * @param text text to translate
+ */
+void print_traslit(const char *text) {
     const char *table[33][2] = {
-        {"а", "a"},  {"б", "b"},  {"в", "v"},  {"г", "g"},
-        {"д", "d"},  {"е", "e"},  {"ё", "yo"}, {"ж", "zh"},
-        {"з", "z"},  {"и", "i"},  {"й", "y"},  {"к", "k"},
-        {"л", "l"},  {"м", "m"},  {"н", "n"},  {"о", "o"},
-        {"п", "p"},  {"р", "r"},  {"с", "s"},  {"т", "t"},
-        {"у", "u"},  {"ф", "f"},  {"х", "kh"}, {"ц", "ts"},
-        {"ч", "ch"}, {"ш", "sh"}, {"щ", "shch"},{"ъ", ""},
-        {"ы", "y"},  {"ь", ""},   {"э", "e"},  {"ю", "yu"},
-        {"я", "ya"}
+        {"�", "a"},  {"�", "b"},  {"�", "v"},  {"�", "g"},
+        {"�", "d"},  {"�", "e"},  {"�", "yo"}, {"�", "zh"},
+        {"�", "z"},  {"�", "i"},  {"�", "y"},  {"�", "k"},
+        {"�", "l"},  {"�", "m"},  {"�", "n"},  {"�", "o"},
+        {"�", "p"},  {"�", "r"},  {"�", "s"},  {"�", "t"},
+        {"�", "u"},  {"�", "f"},  {"�", "kh"}, {"�", "ts"},
+        {"�", "ch"}, {"�", "sh"}, {"�", "shch"},{"�", ""},
+        {"�", "y"},  {"�", ""},   {"�", "e"},  {"�", "yu"},
+        {"�", "ya"}
     };
 
     int text_len = len_text(text);
 
     for (int i = 0; i < text_len; ) {
-        const char *lat = 0;   // 0 = не нашли
+        const char *lat = 0;   // 0 = not found
 
         for (int t_index = 0; t_index < 33; t_index++) {
             if (text[i] == table[t_index][0][0] &&
@@ -86,10 +131,10 @@ void print_traslit(char *text) {
 
         if (lat != 0) {
             printf("%s", lat);
-            i += 2;            // русская буква = 2 байта
+            i += 2;            // russian letter - 2 bytes
         } else {
             putchar(text[i]);
-            i += 1;            // ascii, пробел, знак = 1 байт
+            i += 1;            // other - 1 byte
         }
     }
     putchar('\n');

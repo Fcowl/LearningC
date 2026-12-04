@@ -1,4 +1,4 @@
-void count_letters(char *text);
-int sum_numbers(char *text);
-int count_basic(char *text);
-void print_traslit(char *text);
+void count_letters(const char *text);
+int sum_numbers(const char *text);
+int count_basic(const char *text);
+void print_traslit(const char *text);
